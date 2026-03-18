@@ -1,0 +1,15 @@
+# Database
+progress.db
+progress.db-shm
+progress.db-wal
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+test-*.png
