@@ -1790,8 +1790,8 @@ function getTotalStars() {
 }
 
 function isWorldUnlocked(worldIdx) {
-  if (worldIdx === 0) return true;
-  return state.stars[worldIdx - 1].every(Boolean);
+  // All worlds are open — quest progression happens within each world
+  return true;
 }
 
 function renderWorldMap() {
@@ -1843,7 +1843,16 @@ function startLevel(worldIdx, levelIdx) {
   // Select 5 random questions from the pool
   const pool = [...QUESTIONS[worldIdx][levelIdx]];
   shuffle(pool);
-  state.selectedQuestions = pool.slice(0, 5);
+  state.selectedQuestions = pool.slice(0, 5).map(q => {
+    // Shuffle answer positions so correct answer isn't always A
+    const indices = q.options.map((_, i) => i);
+    shuffle(indices);
+    return {
+      ...q,
+      options: indices.map(i => q.options[i]),
+      correct: indices.indexOf(q.correct)
+    };
+  });
 
   // Set progress bar color
   const colors = WORLDS[worldIdx].colors;
