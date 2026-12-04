@@ -2,6 +2,10 @@
 
 A gamified math learning app for Grade 7 students. Built as a single-page web game with story-driven progression across four math worlds.
 
+**Play it:** https://amitauti.github.io/math-quest/
+
+**Status:** playable prototype. The hosted version runs without the backend, so progress is not saved between visits.
+
 ## Worlds & Topics
 
 | World | Topic | Levels |
@@ -36,6 +40,8 @@ A gamified math learning app for Grade 7 students. Built as a single-page web ga
 ### Frontend only (no progress saving)
 
 ```bash
+git clone https://github.com/amitauti/math-quest.git
+cd math-quest
 npx serve . -l 3000
 ```
 
@@ -49,13 +55,12 @@ python api_server.py
 npx serve . -l 3000
 ```
 
-The frontend automatically detects the backend at `__PORT_8000__` (replaced by the hosting proxy) or falls back to `localhost:8000`.
+The frontend looks for the backend at `localhost:8000`. If it is not running, the game plays normally in offline mode.
 
 ## Deployment
 
-The game is currently deployed at:
-https://www.perplexity.ai/computer/a/math-quest-the-lost-kingdom-uOkk4fS1QDSVkhYRF884zQ
+GitHub Pages publishes the `main` branch root to https://amitauti.github.io/math-quest/.
 
 ## License
 
-MIT
+[MIT](LICENSE)
